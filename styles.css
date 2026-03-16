@@ -1,0 +1,395 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.theme-switch:hover {
+    background-color: #f0f0f0;
+}
+
+.theme-icon {
+    margin-right: 0;
+}
+
+.theme-switch .material-icons {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1;
+}
+
+#theme-toggle {
+    position: absolute;
+    left: -9999px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    position: sticky;
+    top: 0;
+    background: white;
+}
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    margin-left: 8px;
+}
+.logo img {
+    width: 100px;
+    margin-left: 10px;
+}
+.navbar .searchbar {
+    display: flex;
+    height: 32px;
+    align-items: center;
+}
+
+.search {
+    display: flex;
+    border: 1px solid #cccccc;
+    width: 600px;
+    margin-right: 10px;
+    height: 100%;
+}
+.search input {
+    border: none;
+    width: 90%;
+    padding-left: 10px;
+}
+.search button {
+    border: none;
+    border-left: 1px solid #cccccc;
+    width: 10%;
+}
+.search button i {
+    margin: 0;
+}
+
+.material-icons {
+    color: #606060;
+    margin-right: 10px;
+}
+
+/* Dark mode toggle icon hover visibility */
+.theme-switch .material-icons {
+    color: #606060;
+}
+
+.theme-switch:hover .material-icons {
+    color: #202020;
+}
+
+.mainbody {
+    height: calc(100vh - 56px);
+    display: flex;
+    overflow: hidden;
+}
+
+.categories {
+    width: 240px;
+    height: 100%;
+    background: white;
+    overflow-y: scroll;
+}
+.category-section {
+    border-bottom: 1px solid #ccc;
+    margin-top: 10px;
+}
+.category-section .category:last-child {
+    margin-bottom: 10px;
+}
+.category_heading {
+    margin: 10px 0px 10px 25px;
+    color: #606060;
+    font-size: 14px;
+    font-weight: 500;
+}
+.category {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+}
+.category:hover {
+    background: #f9f9f9;
+}
+.active {
+    background: #d0d0d0;
+    font-weight: 500;
+}
+.active:hover {
+    background: #d0d0d0;
+}
+.active i {
+    color: red;
+}
+.category i {
+    margin-right: 24px;
+}
+
+.sign-in{
+    display: flex;
+    flex-direction: column;
+    padding: 16px 32px;
+    gap: 12px;
+    
+}
+
+.sign-in a {
+    text-decoration: none;
+}
+
+.sign-in-text {
+    font-family: Roboto;
+    font-size: 14px;
+    font-weight: 400;
+    color: #0f0f0f;
+}
+
+.sign-in-button{
+    display: flex;
+    align-items: center;
+    width: auto;
+    background: none;
+    color: #065fd4;
+    border: 1px solid #e5e5e5;
+    padding: 0 15px;
+    height: 36px;
+    font-size: 14px;
+    border-radius: 18px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.sign-in-button:hover {
+    background-color: #DEF1FF;
+}
+
+.sign-in-icon {
+    margin: auto 0;
+}
+
+.cagories-footer {
+    padding: 25px;
+}
+.footer-section {
+    margin-bottom: 12px;
+}
+.footer-section span {
+    font-size: 13px;
+    font-weight: 500;
+    margin-right: 5px;
+    color: #606060;
+    cursor: pointer;
+}
+.copyright {
+    color: #606060;
+    font-size: 13px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.videos {
+    width: calc(100vw - 240px);
+    height: 100%;
+    background: #f9f9f9;
+    border-top: 1px solid #cccccc;
+    overflow-y: scroll;
+}
+.video-grid {
+    display: flex;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+.video {
+    width: calc(25% - 12px);
+    margin-right: 12px;
+    cursor: pointer;
+    margin-bottom: 35px;
+}
+.video .thumbnail img {
+    width: 100%;
+}
+.video .thumbnail {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+/* Hover preview effect on videos */
+.video .thumbnail img {
+    transition: transform 0.25s ease;
+}
+
+.video:hover .thumbnail img {
+    transform: scale(1.05);
+}
+
+/* Dark gradient overlay on hover */
+.video .thumbnail::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 45%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    opacity: 0;
+    z-index: 1;
+    transition: opacity 0.25s ease;
+}
+
+.video:hover .thumbnail::after {
+    opacity: 1;
+}
+
+/* Watch later / Add to queue bar */
+.video .thumbnail::before {
+    content: "WATCH LATER   •   ADD TO QUEUE";
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    opacity: 0;
+    z-index: 2;
+    transition: opacity 0.25s ease;
+}
+
+.video:hover .thumbnail::before {
+    opacity: 1;
+}
+.videos .details {
+    display: flex;
+    margin-top: 5px;
+    width: 90%;
+}
+.video .profile {
+    margin-right: 12px;
+}
+.video .profile img {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+}
+.video .video-details p {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+}
+.video .posted-by {
+    font-size: 14px;
+    font-weight: 500;
+    color: #606060;
+}
+
+/* Dark mode (CSS-only using checkbox hack) */
+
+/* Navbar background and icons */
+#theme-toggle:checked + .navbar {
+    background: #202020;
+}
+
+#theme-toggle:checked + .navbar .material-icons {
+    color: #ffffff;
+}
+
+/* Search bar in dark mode */
+#theme-toggle:checked + .navbar .search {
+    border-color: #444444;
+    background-color: #121212;
+}
+
+#theme-toggle:checked + .navbar .search input {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+#theme-toggle:checked + .navbar .search input::placeholder {
+    color: #aaaaaa;
+}
+
+#theme-toggle:checked + .navbar .search button {
+    border-left-color: #444444;
+    background-color: #202020;
+}
+
+/* Sidebar and main backgrounds */
+#theme-toggle:checked ~ .mainbody {
+    background: #181818;
+}
+
+#theme-toggle:checked ~ .mainbody .categories {
+    background: #202020;
+}
+
+#theme-toggle:checked ~ .mainbody .videos {
+    background: #181818;
+    border-top-color: #303030;
+}
+
+/* Text colors */
+#theme-toggle:checked ~ .mainbody .category,
+#theme-toggle:checked ~ .mainbody .category_heading,
+#theme-toggle:checked ~ .mainbody .footer-section span,
+#theme-toggle:checked ~ .mainbody .copyright,
+#theme-toggle:checked ~ .mainbody .video .video-details p,
+#theme-toggle:checked ~ .mainbody .video .posted-by,
+#theme-toggle:checked ~ .mainbody .sign-in-text {
+    color: #ffffff;
+}
+
+/* Active / hover states in dark mode */
+#theme-toggle:checked ~ .mainbody .category:hover {
+    background: #303030;
+}
+
+#theme-toggle:checked ~ .mainbody .active {
+    background: #383838;
+}
+
+#theme-toggle:checked ~ .mainbody .active:hover {
+    background: #383838;
+}
+
+/* Sign-in button and footer links tweaks */
+#theme-toggle:checked ~ .mainbody .sign-in-button {
+    border-color: #3ea6ff;
+    color: #3ea6ff;
+    background-color: transparent;
+}
+
+#theme-toggle:checked ~ .mainbody .sign-in-button:hover {
+    background-color: rgba(62, 166, 255, 0.16);
+}
+
+#theme-toggle:checked ~ .mainbody .footer-section span {
+    color: #aaaaaa;
+}
